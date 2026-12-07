@@ -189,9 +189,7 @@ public class  Arbol<E> implements Tree<E>{
                 pe.getPadre().getHijos().remove(nodo);
                 cant--;
                 break;
-                }
             }
-            
         }
     }
 
@@ -265,4 +263,65 @@ public class  Arbol<E> implements Tree<E>{
         return mapeo;
     }
     
+    private void eliminar(E rotulo){
+
+        for(Position<E> pos : positions()){
+            NodoArbol<E> nodo = checkPosition(pos);
+            if(rotulo.equals(nodo.element())){
+
+                if(nodo==raiz) throw new InvalidOperationException("No se puede eliminar una raiz");
+
+                for(NodoArbol<E> nhijo : nodo.getHijos()){
+                    nhijo.setPadre(nodo.getPadre());
+                    nodo.getPadre().getHijos().addLast(nhijo);
+                }
+                //buscar pos en padre
+                for(Position<NodoArbol<E>> bh : nodo.getPadre().getHijos().positions()){
+                    if(bh.element()==nodo){
+                        nodo.getPadre().getHijos().remove(bh);
+                        cant--;
+                        break; 
+                    }
+                }       
+                nodo.setPadre(null);
+                nodo.setElemento(null);
+                return;
+            }
+        }
+
+        throw new InvalidPositionException("No existe ese rotulo en el arbol");
+
+    }
+
+
+    public void eliminarPrimos(Iterable<Pair<Position<E>,Position<E>>> it){
+        
+        for(Pair<Position<E>,Position<E>> par : it) {
+            NodoArbol<E> p1 = checkPosition(par.getFirst());
+            NodoArbol<E> p2 = checkPosition(par.getSecond());
+            if(p1.getPadre()!=null && p1.getPadre().getPadre()!=null && p2.getPadre()!=null && p2.getPadre().getPadre()!=null
+                && p1.getPadre().getPadre() == p2.getPadre().getPadre() && p1.getPadre() != p2.getPadre()){
+                eliminarNodo(p1);
+                eliminarNodo(p2);
+            }
+        }
+    }
+
+    private void eliminarNodo(NodoArbol<E> nodo){
+        NodoArbol<E> padre = nodo.getPadre();
+
+        for(Position<NodoArbol<E>> pos : padre.getHijos().positions()){
+            if(pos.element()==nodo){
+                padre.getHijos().remove(pos);
+                cant--;
+                break;
+            }
+        }
+        nodo.setPadre(null);
+        for(NodoArbol<E> hijo : nodo.getHijos()){
+            hijo.setPadre(padre);
+            padre.getHijos().addLast(hijo);
+        }
+    }
+
 }
