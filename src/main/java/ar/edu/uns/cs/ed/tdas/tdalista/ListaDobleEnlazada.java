@@ -247,9 +247,15 @@ public class ListaDobleEnlazada<E> implements PositionList<E> {
         return eliminados;
     }
 
-    public PositionList<E> intercalar(PositionList<E> l1, PositionList l2){
-        //problemas al intercalar l1>l2 | l1<l2 | l1=l2        
-
+    public PositionList<E> intercalar(PositionList<E> l1, PositionList<E> l2){
+        PositionList<E> nueva = new ListaDobleEnlazada<>();
+        Iterator<E> it1 = l1.iterator();
+        Iterator<E> it2 = l2.iterator();
+        while(it1.hasNext() || it2.hasNext()){
+            if(it1.hasNext()) nueva.addLast(it1.next());
+            if(it2.hasNext()) nueva.addLast(it2.next());
+        }
+        return nueva;
     }
 
 
