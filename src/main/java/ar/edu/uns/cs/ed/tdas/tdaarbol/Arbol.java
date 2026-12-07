@@ -263,7 +263,7 @@ public class  Arbol<E> implements Tree<E>{
         return mapeo;
     }
     
-    private void eliminar(E rotulo){
+    public void eliminar(E rotulo){
 
         for(Position<E> pos : positions()){
             NodoArbol<E> nodo = checkPosition(pos);
