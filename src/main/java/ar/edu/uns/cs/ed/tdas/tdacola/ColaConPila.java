@@ -6,20 +6,22 @@ import ar.edu.uns.cs.ed.tdas.excepciones.EmptyQueueException;
 public class ColaConPila<E> implements Queue<E>{
     //mecanismo, voy a utilizar dos pilas en las cuales cuando encolo siempre agrego a la primera pero cuando quiero desencolar me fijo en la segunda
     
-    private Stack<E> datos;
+    private Stack<E> pila1; // donde se encola
+    private Stack<E> pila2; // de donde se desencola
 
     public ColaConPila(){
-        datos = new Stack<>();
+        pila1 = new Stack<>();
+        pila2 = new Stack<>();
     }
 
     @Override
     public int size() {
-        return datos.size();
+        return pila1.size() + pila2.size();
     }
 
     @Override
     public boolean isEmpty() {
-        return ((datos.isEmpty()));
+        return pila1.isEmpty() && pila2.isEmpty();
     }
 
     @Override
