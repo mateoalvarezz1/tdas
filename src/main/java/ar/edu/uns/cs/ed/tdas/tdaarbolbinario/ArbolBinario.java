@@ -1,6 +1,5 @@
 package ar.edu.uns.cs.ed.tdas.tdaarbolbinario;
 
-import java.util.Dictionary;
 import java.util.Iterator;
 
 import ar.edu.uns.cs.ed.tdas.Position;
@@ -8,13 +7,13 @@ import ar.edu.uns.cs.ed.tdas.excepciones.BoundaryViolationException;
 import ar.edu.uns.cs.ed.tdas.excepciones.EmptyTreeException;
 import ar.edu.uns.cs.ed.tdas.excepciones.InvalidOperationException;
 import ar.edu.uns.cs.ed.tdas.excepciones.InvalidPositionException;
-import ar.edu.uns.cs.ed.tdas.tdadiccionario.DiccionarioHashAbierto;
+import ar.edu.uns.cs.ed.tdas.tdadiccionario.DiccionarioConHashAbierto;
 import ar.edu.uns.cs.ed.tdas.tdalista.ListaDobleEnlazada;
 import ar.edu.uns.cs.ed.tdas.tdalista.PositionList;
 
 public class ArbolBinario<E> implements BinaryTree<E>{
 
-    protected Nodo<E> raiz;
+    protected BTNodo<E> raiz;
     protected int size;
 
     public ArbolBinario(){
@@ -54,7 +53,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
         return lista;
     }
 
-    private void preorden(Nodo<E> nodo, PositionList<Position<E>> lista){
+    private void preorden(BTNodo<E> nodo, PositionList<Position<E>> lista){
         lista.addLast(nodo);
 
         if(nodo.getLeft() != null){
@@ -68,14 +67,14 @@ public class ArbolBinario<E> implements BinaryTree<E>{
 
     @Override
     public E replace(Position<E> v, E e) {
-        Nodo<E> nodo = checkPosition(v);
+        BTNodo<E> nodo = checkPosition(v);
 
         E viejo = nodo.element();
-        nodo.setElement(e);
+        nodo.setElemento(e);
         return viejo;
     }
 
-    private Nodo<E> checkPosition(Position<E> p){
+    private BTNodo<E> checkPosition(Position<E> p){
         try{
             if(p==null){
                 throw new InvalidPositionException("posicion invalida");
@@ -83,7 +82,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
             if(p.element()==null){
                 throw new InvalidPositionException("posicion invalida");
             }
-            return(Nodo<E>) p;
+            return(BTNodo<E>) p;
         }catch (ClassCastException e){
             throw new InvalidPositionException("posicion invalida");
         }
@@ -100,16 +99,16 @@ public class ArbolBinario<E> implements BinaryTree<E>{
 
     @Override
     public Position<E> parent(Position<E> v) {
-        Nodo<E> nodo = checkPosition(v);
+        BTNodo<E> nodo = checkPosition(v);
         if(raiz==nodo){
             throw new BoundaryViolationException("posicion pasada por parametro corresponde a raiz del arbol");
         }
-        return nodo.parent;
+        return nodo.getPadre();
     }
 
     @Override
     public Iterable<Position<E>> children(Position<E> v) {
-        Nodo<E> nodo = checkPosition(v);
+        BTNodo<E> nodo = checkPosition(v);
         PositionList<Position<E>> lista = new ListaDobleEnlazada<Position<E>>();
         if(nodo.getLeft() != null){
             lista.addLast(nodo.getLeft());
@@ -125,7 +124,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
     @Override
     public boolean isInternal(Position<E> v) {
         //es interno si tiene izquierdo o tiene derecho
-        Nodo<E> nodo = checkPosition(v);
+        BTNodo<E> nodo = checkPosition(v);
 
         return nodo.getLeft() != null || nodo.getRight() != null;
     }
@@ -137,7 +136,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
 
     @Override
     public boolean isRoot(Position<E> v) {
-        Nodo<E> nodo = checkPosition(v);
+        BTNodo<E> nodo = checkPosition(v);
         return nodo==raiz;
     }
 
@@ -146,7 +145,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
         if(raiz!=null){
             throw new InvalidOperationException("el arbol ya tiene una raiz");
         }
-        raiz = new Nodo<>(e, null, null, null);
+        raiz = new BTNodo<>(e);
         size=1;
     }
 
@@ -165,10 +164,10 @@ public class ArbolBinario<E> implements BinaryTree<E>{
         if(isEmpty()){
             throw new InvalidPositionException("Empty tree");
         }
-        Nodo<E> padre = checkPosition(p);
-        Nodo<E> hermanoDerecho = checkPosition(rb);
+        BTNodo<E> padre = checkPosition(p);
+        BTNodo<E> hermanoDerecho = checkPosition(rb);
 
-        if(hermanoDerecho.getParent() != padre){
+        if(hermanoDerecho.getPadre() != padre){
             throw new InvalidOperationException("rb no es hijo de p");
         }
 
@@ -176,7 +175,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
             throw new InvalidOperationException("El nodo ya tiene dos hijos");
         }
 
-        Nodo<E> nuevo = new Nodo<E>(e,padre,null,null);
+        BTNodo<E> nuevo = new BTNodo<E>(e, padre);
 
         if(padre.getRight() == hermanoDerecho){
             //rb es el hijo del derecho, entonces el nuevo va a la izquierda
@@ -198,10 +197,10 @@ public class ArbolBinario<E> implements BinaryTree<E>{
             throw new InvalidPositionException("Arbol vacio");
         }
 
-        Nodo<E> padre = checkPosition(p);
-        Nodo<E> hermanoIzquierdo = checkPosition(lb);
+        BTNodo<E> padre = checkPosition(p);
+        BTNodo<E> hermanoIzquierdo = checkPosition(lb);
 
-        if(hermanoIzquierdo.getParent()!= padre){
+        if(hermanoIzquierdo.getPadre()!= padre){
             throw new InvalidOperationException("LB no es hijo de p");
         }
 
@@ -209,7 +208,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
             throw new InvalidOperationException("Ya tiene dos hijos");
         }
 
-        Nodo<E> nuevo = new Nodo<E>(e,padre,null,null);
+        BTNodo<E> nuevo = new BTNodo<E>(e, padre);
 
         if(padre.getLeft() == hermanoIzquierdo){
             //lb es el hijo izquierdo, entonces el nuevo lo pongo a la derecha
@@ -230,7 +229,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
         if(isEmpty()){
             throw new InvalidPositionException("Arbol vacio");
         }
-        Nodo<E> nodo = checkPosition(p);
+        BTNodo<E> nodo = checkPosition(p);
 
         if(nodo.getLeft() != null || nodo.getRight() != null){  //podriamos usar el isInteral() pero estariamos validando dos veces con checkposition
             throw new InvalidOperationException("Es interno");
@@ -245,7 +244,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
             throw new InvalidPositionException("Arbol vacio");
         }
 
-        Nodo<E> nodo = checkPosition(p);
+        BTNodo<E> nodo = checkPosition(p);
 
         if(nodo.getLeft() == null && nodo.getRight() == null){
             throw new InvalidOperationException("Es externo");
@@ -262,11 +261,11 @@ public class ArbolBinario<E> implements BinaryTree<E>{
         }
 
         //validamos la posicion recibida y la convertimos al nodo real 
-        Nodo<E> nodo = checkPosition(p);
+        BTNodo<E> nodo = checkPosition(p);
 
         //guardamos las referencias a sus posibles hijos
-        Nodo<E> hijoIzquierdo = nodo.getLeft();
-        Nodo<E> hijoDerecho = nodo.getRight();
+        BTNodo<E> hijoIzquierdo = nodo.getLeft();
+        BTNodo<E> hijoDerecho = nodo.getRight();
 
         //si tiene dos hijos, no podemos eliminarlo con esta operacion, el padre del nodo eliminado solo puede reemplazarlo por una unica referencia
         if(hijoIzquierdo != null && hijoDerecho != null){
@@ -274,7 +273,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
         }
 
         //determinamos cual es el unico hijo del nodo si existe. Si el nodo es hoja, hijo queda en null
-        Nodo<E> hijo;
+        BTNodo<E> hijo;
         if(hijoIzquierdo != null){
             hijo = hijoIzquierdo;
         }else{
@@ -287,14 +286,14 @@ public class ArbolBinario<E> implements BinaryTree<E>{
             raiz = hijo;
 
             if(hijo != null){
-                hijo.setParent(null);
+                hijo.setPadre(null);
             }
         }
 
         //Caso 2: el nodo a eliminar no es la raiz
         else{
             //obtenemos el padre del nodo que voy a eliminar
-            Nodo<E> padre = nodo.getParent();
+            BTNodo<E> padre = nodo.getPadre();
 
             //si el nodo era hijo izquierdo de su padre, el padre ahora debe apuntar al hijo del nodo eliminado, si el nodo era hoja, hijo vale null
             if(padre.getLeft() == nodo){
@@ -313,7 +312,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
 
             //si el nodo eliminado tenia un hijo, ese hijo ahora pasa a depender del padre del nodo eliminado
             if(hijo != null){
-                hijo.setParent(padre);
+                hijo.setPadre(padre);
             }
         }
         //actualizamos la cantidad
@@ -326,7 +325,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
             throw new InvalidPositionException("Arbol vacio");
         }
 
-        Nodo<E> nodo = checkPosition(v);
+        BTNodo<E> nodo = checkPosition(v);
 
         if(nodo.getLeft() == null){
             throw new BoundaryViolationException("v no tiene hijo izquierdo");
@@ -340,7 +339,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
          if(isEmpty()){
             throw new InvalidPositionException("Arbol vacio");
         }
-        Nodo<E> nodo = checkPosition(v);
+        BTNodo<E> nodo = checkPosition(v);
 
         if(nodo.getRight() == null){
             throw new BoundaryViolationException("v no tiene hijo derecho");
@@ -355,7 +354,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
             throw new InvalidPositionException("Arbol Vacio");
         }
 
-        Nodo<E> nodo = checkPosition(v);
+        BTNodo<E> nodo = checkPosition(v);
 
         return nodo.getLeft() != null;
     }
@@ -366,7 +365,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
             throw new InvalidPositionException("Arbol Vacio");
         }
 
-        Nodo<E> nodo = checkPosition(v);
+        BTNodo<E> nodo = checkPosition(v);
 
         return nodo.getRight() != null;
     }
@@ -377,13 +376,13 @@ public class ArbolBinario<E> implements BinaryTree<E>{
             throw new InvalidPositionException("Arbol vacio");
         }
 
-        Nodo<E> padre = checkPosition(v);
+        BTNodo<E> padre = checkPosition(v);
 
         if(padre.getLeft() != null){
             throw new InvalidOperationException("ya tiene un hijo izquierdo");
         }
 
-        Nodo<E> nuevo = new Nodo<E>(r, padre, null, null);
+        BTNodo<E> nuevo = new BTNodo<E>(r, padre);
         padre.setLeft(nuevo);
         size++;
 
@@ -395,13 +394,13 @@ public class ArbolBinario<E> implements BinaryTree<E>{
             throw new InvalidPositionException("Arbol vacio");
         }
 
-        Nodo<E> padre = checkPosition(v);
+        BTNodo<E> padre = checkPosition(v);
 
         if(padre.getRight() != null){
             throw new InvalidOperationException("ya tiene un hijo derecho");
         }
 
-        Nodo<E> nuevo = new Nodo<E>(r,padre,null,null);
+        BTNodo<E> nuevo = new BTNodo<E>(r, padre);
         padre.setRight(nuevo);
         size++;
         
@@ -414,7 +413,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
             throw new InvalidPositionException("Arbol vacio");
         }
 
-        Nodo<E> nodo = checkPosition(v);
+        BTNodo<E> nodo = checkPosition(v);
 
         if(nodo.getLeft() != null || nodo.getRight() != null){
             throw new InvalidPositionException("La posicion es interna, necesitamos que sea hoja");
@@ -434,14 +433,14 @@ public class ArbolBinario<E> implements BinaryTree<E>{
         }
     }
 
-    private Nodo<E> clonarSubArbol(Nodo<E> nodoOriginal, Nodo<E> padreNuevo){
+    private BTNodo<E> clonarSubArbol(BTNodo<E> nodoOriginal, BTNodo<E> padreNuevo){
         //caso base de la recursion: si el nodo original es null, significa que no hay subarbol para copiar
         if(nodoOriginal == null){
             return null;
         }
         //creamos u nuevo nodo con el mismo elemento que el nodo original, el padre del nuevo nodo es padreNuevo.
         //sus hijos se inicializan en null. porque los vamos a copiar recursivamente despues
-        Nodo<E> copia = new Nodo<E>(nodoOriginal.element(), padreNuevo, null, null);
+        BTNodo<E> copia = new BTNodo<E>(nodoOriginal.element(), padreNuevo);
 
         //copiamos recursivamente el subarbol izquierdo del nodo oridinal. La raiz de esa copia queda como hijo izquierdo del nodo copia
         //el padre de ese hijo izquierdo sera copia
@@ -458,8 +457,8 @@ public class ArbolBinario<E> implements BinaryTree<E>{
     //uno de sus hijos. Los rótulos ubicados en hojas del árbol no deben pertenecer al diccionario, de esta forma en el
     //diccionario no pueden existir valores nulos.
 
-    public DiccionarioHashAbierto<E,E> padreEhijos(){
-        DiccionarioHashAbierto<E,E> dic = new DiccionarioHashAbierto<E,E>();
+    public DiccionarioConHashAbierto<E,E> padreEhijos(){
+        DiccionarioConHashAbierto<E,E> dic = new DiccionarioConHashAbierto<E,E>();
 
         if(!isEmpty()){
             padreEHijosEnPreorden(raiz,dic);
@@ -468,7 +467,7 @@ public class ArbolBinario<E> implements BinaryTree<E>{
         return dic;
     }
 
-    private void padreEHijosEnPreorden(Position<E> p, DiccionarioHashAbierto<E,E> dic){
+    private void padreEHijosEnPreorden(Position<E> p, DiccionarioConHashAbierto<E,E> dic){
         //visitamos el nodo actual
         //para cdada hijo de p, agregamos la entrada:
         //clave = elemento del padre
