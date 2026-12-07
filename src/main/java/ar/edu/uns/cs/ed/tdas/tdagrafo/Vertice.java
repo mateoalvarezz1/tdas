@@ -21,6 +21,10 @@ public class Vertice<V,E> implements Vertex<V>{
         return rotulo;
     }
     
+    public void setRotulo(V nuevoRotulo){
+        rotulo = nuevoRotulo;
+    }
+
     public void setPosition(Position<Vertice<V,E>> p){
         posicionEnVertices=p;
     }

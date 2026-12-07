@@ -31,6 +31,10 @@ public class Arco<V, E> implements Edge<E> {
         return rotulo;
     }
 
+    public void setRotulo(E nuevoRotulo) {
+        this.rotulo = nuevoRotulo;
+    }
+
     // Getters para los vértices extremos
     public Vertice<V, E> getV1() {
         return v1;
