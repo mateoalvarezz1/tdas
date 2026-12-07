@@ -12,7 +12,6 @@ import ar.edu.uns.cs.ed.tdas.tdacola.TDcola;
 import ar.edu.uns.cs.ed.tdas.tdalista.PositionList;
 import ar.edu.uns.cs.ed.tdas.Position;
 import ar.edu.uns.cs.ed.tdas.excepciones.*;
-import ar.edu.uns.cs.ed.tdas.tdacola.TDcola;
 import ar.edu.uns.cs.ed.tdas.tdalista.ListaDobleEnlazada;
 
 

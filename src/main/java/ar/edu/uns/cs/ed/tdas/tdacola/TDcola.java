@@ -8,6 +8,7 @@ public class TDcola<E> implements Queue<E>{
     private int ult;
     private int prim;
 
+    @SuppressWarnings("unchecked")
     public TDcola(){
         cant=0;
         datos= (E[]) new Object[100];
@@ -34,6 +35,7 @@ public class TDcola<E> implements Queue<E>{
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public void enqueue(E element) {
         if(cant==datos.length){
             E [] nuevo = (E[]) new Object[datos.length*2];

@@ -14,6 +14,7 @@ public class DiccionarioConHashAbierto<K,V> implements Dictionary<K, V>{
     protected int n;
     protected int N;
 
+    @SuppressWarnings("unchecked")
     public DiccionarioConHashAbierto(){
         A = (PositionList<Entry<K,V>>[]) new ListaDobleEnlazada[11];
         N = 11;
@@ -23,6 +24,7 @@ public class DiccionarioConHashAbierto<K,V> implements Dictionary<K, V>{
         }
     }
 
+    @SuppressWarnings("unchecked")
     public DiccionarioConHashAbierto(int T){
         A = (PositionList<Entry<K,V>>[]) new ListaDobleEnlazada[T];
         N = T;

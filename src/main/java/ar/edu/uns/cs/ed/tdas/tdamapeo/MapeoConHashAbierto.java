@@ -45,6 +45,7 @@ public class MapeoConHashAbierto<K,V> implements Map<K,V>{
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public V put(K key, V value) {
         if(key == null) throw new InvalidKeyException("clave nula");
         if((double)n / N >= 0.9){
@@ -79,7 +80,6 @@ public class MapeoConHashAbierto<K,V> implements Map<K,V>{
 
     @Override
     public Iterable<K> keys() {
-        @SuppressWarnings("Convert2Diamond")
         ListaDobleEnlazada<K> lista = new ListaDobleEnlazada<K>();
         for(int i=0;i<N;i++){
             for(K key : A[i].keys()){
@@ -91,7 +91,6 @@ public class MapeoConHashAbierto<K,V> implements Map<K,V>{
 
     @Override
     public Iterable<V> values() {
-        @SuppressWarnings("Convert2Diamond")
         ListaDobleEnlazada<V> lista = new ListaDobleEnlazada<V>();
         for(int i=0; i<N;i++){
         for(V valor : A[i].values()){
@@ -103,7 +102,6 @@ public class MapeoConHashAbierto<K,V> implements Map<K,V>{
 
     @Override
     public Iterable<Entry<K,V>> entries() {
-        @SuppressWarnings("Convert2Diamond")
         ListaDobleEnlazada<Entry<K,V>> lista = new ListaDobleEnlazada<Entry<K,V>>();
         for(int i=0;i<N;i++){
             for(Entry<K,V> e : A[i].entries()){

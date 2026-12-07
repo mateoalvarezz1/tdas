@@ -9,9 +9,7 @@ import java.util.NoSuchElementException;
 
 public class ListaDobleEnlazada<E> implements PositionList<E> {
 
-    @SuppressWarnings("FieldMayBeFinal")
     private DNodo<E> head;
-    @SuppressWarnings("FieldMayBeFinal")
     private DNodo<E> tail;
     private int cant;
 
@@ -65,7 +63,7 @@ public class ListaDobleEnlazada<E> implements PositionList<E> {
     @Override
     public void addFirst(E element) {
         DNodo<E> pviejo = head.getSiguiente();
-        DNodo<E> nuevo = new DNodo(element,pviejo,head);
+        DNodo<E> nuevo = new DNodo<>(element,pviejo,head);
         pviejo.setAnterior(nuevo);
         head.setSiguiente(nuevo);
         cant++;
@@ -74,7 +72,7 @@ public class ListaDobleEnlazada<E> implements PositionList<E> {
     @Override
     public void addLast(E element) {
         DNodo<E> pviejo = tail.getAnterior();
-        DNodo<E> nuevo = new DNodo(element,tail,pviejo);
+        DNodo<E> nuevo = new DNodo<>(element,tail,pviejo);
         pviejo.setSiguiente(nuevo);
         tail.setAnterior(nuevo);
         cant++;
@@ -83,7 +81,7 @@ public class ListaDobleEnlazada<E> implements PositionList<E> {
     @Override
     public void addAfter(Position<E> p, E element) {
         DNodo<E> ag = checkPosition(p);
-        DNodo<E> nuevo = new DNodo(element, ag.getSiguiente(), ag);
+        DNodo<E> nuevo = new DNodo<>(element, ag.getSiguiente(), ag);
         ag.getSiguiente().setAnterior(nuevo);
         ag.setSiguiente(nuevo);
         cant++;
@@ -91,8 +89,8 @@ public class ListaDobleEnlazada<E> implements PositionList<E> {
 
     @Override
     public void addBefore(Position<E> p, E element) {
-        DNodo ag = checkPosition(p);
-        DNodo nuevo = new DNodo(element,ag,ag.getAnterior());
+        DNodo<E> ag = checkPosition(p);
+        DNodo<E> nuevo = new DNodo<>(element,ag,ag.getAnterior());
         ag.getAnterior().setSiguiente(nuevo);
         ag.setAnterior(nuevo);
         cant++;
@@ -124,7 +122,7 @@ public class ListaDobleEnlazada<E> implements PositionList<E> {
 
     @Override
     public Iterable<Position<E>> positions() {
-        ListaDobleEnlazada<Position<E>> l2 = new ListaDobleEnlazada();
+        ListaDobleEnlazada<Position<E>> l2 = new ListaDobleEnlazada<>();
         DNodo<E> actual= head.getSiguiente();
         while(actual != tail){
             l2.addLast(actual);
@@ -147,8 +145,8 @@ public class ListaDobleEnlazada<E> implements PositionList<E> {
     }
     @SuppressWarnings("unused")
     private void elementounoydos(E e1, E e2){
-        DNodo<E> ne1= new DNodo(e1);
-        DNodo<E> ne2= new DNodo(e2);
+        DNodo<E> ne1= new DNodo<>(e1);
+        DNodo<E> ne2= new DNodo<>(e2);
 
         //si tiene varios elementos
         if(size()>1){
@@ -221,7 +219,7 @@ public class ListaDobleEnlazada<E> implements PositionList<E> {
     }
 
     public PositionList<E> repetido(PositionList<E> l){
-        PositionList<E> nueva = new ListaDobleEnlazada();
+        PositionList<E> nueva = new ListaDobleEnlazada<>();
 
         for(E elem: l){
             nueva.addLast(elem);
@@ -233,7 +231,7 @@ public class ListaDobleEnlazada<E> implements PositionList<E> {
 
     public Iterable<E> interseccion(PositionList<E> l1, PositionList<E> l2){
         //utilizar metodo contiene casteando o recorriendo manualmente con un iterador
-        PositionList<E> eliminados = new ListaDobleEnlazada();
+        PositionList<E> eliminados = new ListaDobleEnlazada<>();
         
         for(E elem: l1){
             for(Position<E> elem2: l2.positions()){
@@ -262,7 +260,6 @@ public class ListaDobleEnlazada<E> implements PositionList<E> {
     //clase dentro de clase
     public class ElementoIterator implements Iterator<E>{
 
-    @SuppressWarnings("FieldMayBeFinal")
     private PositionList<E> lista;
     private  Position<E> cursor;
 

@@ -883,7 +883,7 @@ public class ListTest {
 		} catch (EmptyListException e) {fail("Al solicitar la primer posición de una lista que no está vacía lanza la excepción EmptyListException");}
 		// Caso de prueba: set el único elemento de la lista
 		try {
-			el = (String) l.set(cursor, n2);
+			el = l.set(cursor, n2);
 			assertTrue("set() no funciona correctamente", el.equals(n1));
 			assertTrue("set() no funciona correctamente", cursor.element()
 					.equals(n2));

@@ -4,6 +4,7 @@ public class PilaArreglo<E> implements Stack<E>{
     private int cant;
     private E [] datos;
 
+    @SuppressWarnings("unchecked")
     public PilaArreglo(){
         cant=0;
         datos = (E[]) new Object[100];
@@ -27,7 +28,7 @@ public class PilaArreglo<E> implements Stack<E>{
     }
 
     @Override
-    @SuppressWarnings("ManualArrayToCollectionCopy")
+    @SuppressWarnings("unchecked")
     public void push(E element) {
         if(cant == datos.length){
             E[] nuevo = (E[]) new Object[datos.length * 2];
