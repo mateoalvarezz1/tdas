@@ -2,7 +2,7 @@
     "java.project.sourcePaths": ["src/main/java", "src/test/java"],
     "java.project.outputPath": "bin",
     "java.project.referencedLibraries": [
-        "C:/Users/mateo/OneDrive/Desktop/Uni/tdas/tdas/lib/junit-4.13.2.jar",
-        "C:/Users/mateo/OneDrive/Desktop/Uni/tdas/tdas/lib/hamcrest-core-1.3.jar"
+        "lib/junit-4.13.2.jar",
+        "lib/hamcrest-core-1.3.jar"
     ]
 }
